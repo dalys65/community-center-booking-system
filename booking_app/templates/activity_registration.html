@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+Activity Booking
+
+{% endblock %}
+{% block content %}
+<form method="POST", action="." class="page-container">
+    <h1>Activity Booking</h1>
+    {% csrf_token %}
+    <div class="col-sm-1">
+    {{form | crispy }}
+    </div>
+    <br>
+    <button class="bookBtn">Book Activity Now</button>
+</form>
+{% load static %}
+<script src="{% static 'js/button_effects.js' %}"></script>
+{% endblock %}

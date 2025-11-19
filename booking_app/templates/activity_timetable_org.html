@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teacher Timetable
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+  <h1>Activity Timetable</h1>
+
+  {% if activity %}
+    <table class="table table-striped mt-4">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Date</th>
+          <th>Start Time</th>
+          <th>Duration</th>
+          <th>Room</th>
+          <th>Manage Activity Booking</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in activity %}
+        {% if user.user_type != 'member' %}
+            <tr>
+              <td>{{ a.name }}</td>
+              <td>{{ a.description }}</td>
+              <td>{{ a.date }}</td>
+              <td>{{ a.start_time }}</td>
+              <td>{{ a.duration }}</td>
+              <td>{{ a.room }}</td>
+              <td>
+                <a href="{% url 'individual-activity' a.id %}"><button class="bookBtn" type="button">View activity booking</button></a>
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No activities booked yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
